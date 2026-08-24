@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "ARAB ALI HOTEL Digital Menu"
+description = "QR kodla açılan dijital restoran menüsü; müşteriler için masa bazlı sipariş deneyimi, garsonlar için sipariş ve masa çağrısı takibi, yöneticiler için menü ve masa yönetimi sunar."
+version = "1.0.0"
+id = "artifacts/al-maliki-menu"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18977
+
+[services.development]
+run = "pnpm --filter @workspace/al-maliki-menu run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/al-maliki-menu", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/al-maliki-menu/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18977"
+BASE_PATH = "/"
